@@ -1,0 +1,32 @@
+import java.util.*;
+class QuickSort{
+    public static void swap(int[] nums,int i,int j){
+        int temp=nums[i];
+        nums[i]=nums[j];
+        nums[j]=temp;
+    }
+    public static int partition(int[] nums,int start,int end){
+        int index=start;
+        int target=nums[end];
+        for(int i=start;i<end;i++){
+            if(nums[i]<target){
+            swap(nums,i,index);  
+            index++;
+        }
+        }
+        swap(nums,index,end);
+        return index;
+    }
+    public static void quickSort(int[] nums,int start,int end){
+        if(start>=end)return;
+        int pivot=partition(nums,start,end);
+        quickSort(nums,start,pivot-1);
+        quickSort(nums,pivot+1,end);
+    }
+    public static void main(String[] args){
+        int[] nums={12,32,1,221,32,42,12,3,123};
+        System.out.println(Arrays.toString(nums));
+        quickSort(nums,0,nums.length-1);
+        System.out.println(Arrays.toString(nums));
+    }
+}
